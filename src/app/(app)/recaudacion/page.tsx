@@ -139,7 +139,8 @@ export default async function RecaudacionPage({
             Evolución de Recaudación
           </SectionTitle>
           <div className="pt-space-md">
-            <div className="h-44 w-full flex items-end justify-between gap-1.5 border-b border-outline-variant pb-2">
+            <div className="-mx-1 overflow-x-auto px-1 pb-1">
+            <div className="h-44 w-full min-w-[520px] flex items-end justify-between gap-1.5 border-b border-outline-variant pb-2">
               {serie.map((d) => {
                 const h = Math.max(
                   6,
@@ -154,7 +155,7 @@ export default async function RecaudacionPage({
                       {money(d.resumen.recaudacion)}
                     </span>
                     <div
-                      className="w-full max-w-[20px] bg-primary rounded-t-sm"
+                      className="w-full max-w-[20px] rounded-t-md bg-gradient-to-t from-primary/60 to-primary shadow-[0_0_10px_rgba(74,222,128,0.15)]"
                       style={{ height: `${h}px` }}
                     />
                     <span className="text-[10px] font-mono text-on-surface-variant whitespace-nowrap">
@@ -163,6 +164,7 @@ export default async function RecaudacionPage({
                   </div>
                 );
               })}
+            </div>
             </div>
             <div className="flex items-center justify-between text-label-sm text-on-surface-variant pt-space-xs">
               <span>
@@ -313,7 +315,7 @@ export default async function RecaudacionPage({
                   <td className="py-2 text-right text-primary">
                     {money(m.resumen.monto_33)}
                   </td>
-                  <td className="py-2 text-right text-amber-500">
+                  <td className="py-2 text-right text-warning">
                     {money(m.resumen.diezmo)}
                   </td>
                   <td className="py-2 text-right text-error">

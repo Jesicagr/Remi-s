@@ -326,7 +326,7 @@ export function CargarTurnoForm({
           </span>
         </div>
         {recNum > 0 && cobroTotal !== recNum && (
-          <p className="text-body-sm text-amber-500">
+          <p className="text-body-sm text-warning">
             El cobro ({money(cobroTotal)}) no coincide con la recaudación (
             {money(recNum)}).
           </p>

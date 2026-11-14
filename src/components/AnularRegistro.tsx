@@ -88,7 +88,7 @@ export function AnularRegistro({
               </button>
             </div>
 
-            <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-space-sm text-body-sm text-on-surface">
+            <div className="rounded-lg border border-warning/40 bg-warning/10 p-space-sm text-body-sm text-on-surface">
               <p className="font-semibold">El registro no se borra.</p>
               <p className="text-on-surface-variant">
                 Queda guardado como evidencia y deja de contar en los reportes.

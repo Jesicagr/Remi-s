@@ -10,7 +10,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`bg-surface-container-low border border-outline-variant/60 rounded-xl p-space-md ${className}`}
+      className={`min-w-0 rounded-2xl border border-outline-variant/60 bg-surface-container-low p-space-md shadow-sm ${className}`}
     >
       {children}
     </div>
@@ -28,7 +28,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="flex items-center justify-between gap-2 mb-space-sm">
-      <h2 className="flex items-center gap-1.5 text-headline-md font-semibold text-on-surface tracking-tight">
+      <h2 className="flex items-center gap-1.5 text-headline-sm font-bold text-on-surface tracking-tight">
         {icon && <Icon name={icon} className="text-primary text-xl" />}
         {children}
       </h2>
@@ -54,37 +54,37 @@ export function Kpi({
     default: "text-on-surface",
     primary: "text-primary",
     tertiary: "text-tertiary",
-    amber: "text-amber-500",
+    amber: "text-warning",
     error: "text-error",
   }[tone];
   const toneIcon = {
     default: "text-on-surface-variant",
     primary: "text-primary",
     tertiary: "text-tertiary",
-    amber: "text-amber-500",
+    amber: "text-warning",
     error: "text-error",
   }[tone];
 
   return (
-    <div className="bg-surface-container-low border border-outline-variant rounded-xl p-space-md flex flex-col justify-between">
-      <div className="flex items-center justify-between mb-space-sm gap-2">
+    <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-outline-variant/70 bg-surface-container-low p-space-md shadow-sm transition-colors hover:border-outline-variant">
+      <div className="mb-space-sm flex items-center justify-between gap-2">
         <span className="text-label-sm uppercase tracking-wider text-on-surface-variant">
           {label}
         </span>
         {icon && (
-          <span className="p-1 rounded bg-surface-container">
+          <span className="rounded-lg bg-surface-container p-1">
             <Icon name={icon} className={`text-[18px] ${toneIcon}`} />
           </span>
         )}
       </div>
       <div>
         <div
-          className={`text-metric-display-mobile lg:text-metric-display font-bold tracking-tight tabular-nums ${toneText}`}
+          className={`font-mono text-metric-display-mobile font-bold tracking-tight tabular-nums lg:text-metric-display ${toneText}`}
         >
           {value}
         </div>
         {sub && (
-          <p className="text-body-sm text-on-surface-variant mt-1">{sub}</p>
+          <p className="mt-1 text-body-sm text-on-surface-variant">{sub}</p>
         )}
       </div>
     </div>
@@ -107,8 +107,10 @@ export function LiqRow({
 }) {
   return (
     <div
-      className={`flex items-center justify-between px-space-xs py-1.5 rounded ${
-        highlight ? "bg-primary/10 border border-primary/30" : ""
+      className={`flex items-center justify-between rounded-xl px-space-xs py-2 ${
+        highlight
+          ? "border border-primary/30 bg-primary/10"
+          : ""
       }`}
     >
       <div className="flex items-center gap-2">
@@ -148,7 +150,7 @@ export function Bar({
 }) {
   const pct = max > 0 ? Math.min(100, (value / max) * 100) : 0;
   return (
-    <div className="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+    <div className="h-2 w-full overflow-hidden rounded-full bg-surface-container-highest">
       <div
         className={`h-full rounded-full ${className}`}
         style={{ width: `${pct}%` }}
@@ -163,14 +165,14 @@ export function KmBadge({ ocupados, libres }: { ocupados: number; libres: number
   const pl = total > 0 ? 100 - po : 0;
   return (
     <div className="space-y-1.5">
-      <div className="h-3.5 w-full bg-surface-container-highest rounded-full overflow-hidden flex p-0.5 border border-outline-variant/60">
+      <div className="flex h-3.5 w-full items-center overflow-hidden rounded-full border border-outline-variant/60 bg-surface-container-highest p-[2px]">
         <div
-          className="h-full bg-primary rounded-full"
+          className="h-full rounded-full bg-gradient-to-r from-primary to-primary/70"
           style={{ width: `${po}%` }}
           title={`${num(ocupados)} km ocupados`}
         />
         <div
-          className="h-full bg-surface-variant rounded-full ml-0.5"
+          className="ml-0.5 h-full rounded-full bg-surface-variant"
           style={{ width: `${pl}%` }}
           title={`${num(libres)} km libres`}
         />

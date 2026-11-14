@@ -86,8 +86,9 @@ export default async function TurnoPage() {
       </div>
 
       {/* Estado actual */}
-      <Card className="flex items-center justify-between">
-        <div className="space-y-0.5">
+      <Card className="relative flex items-center justify-between overflow-hidden bg-gradient-to-b from-surface-container to-surface-container-low">
+        <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/10 blur-2xl" />
+        <div className="relative space-y-0.5">
           <div className="flex items-center gap-1.5">
             <span className="text-label-sm tracking-wider text-on-surface-variant">
               ESTADO ACTUAL
@@ -395,13 +396,14 @@ export default async function TurnoPage() {
       )}
 
       {/* Balance dueño */}
-      <div className="bg-surface-container-high border-2 border-primary/50 p-space-md rounded-lg space-y-space-md">
-        <div>
+      <div className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-b from-primary/10 via-surface-container-low to-surface-container-lowest p-space-md shadow-sm">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative">
           <span className="text-label-md text-primary font-bold tracking-wider">
             UTILIDAD DUEÑO EN EL TURNO
           </span>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-metric-display text-primary font-bold tabular-nums">
+            <span className="font-mono text-metric-display text-primary font-bold tabular-nums">
               {money(ind.duenio_utilidad)}
             </span>
             <span className="text-label-md text-on-surface-variant text-right">
@@ -410,7 +412,7 @@ export default async function TurnoPage() {
             </span>
           </div>
         </div>
-        <div className="border-t border-outline-variant/60 pt-space-sm grid grid-cols-2 gap-space-xs text-body-sm tabular-nums">
+        <div className="relative mt-space-md border-t border-outline-variant/60 pt-space-sm grid grid-cols-2 gap-space-xs text-body-sm tabular-nums">
           <div className="text-on-surface-variant">
             Neto chofer: <strong className="text-on-surface">{money(ind.parte_chofer)}</strong>
           </div>

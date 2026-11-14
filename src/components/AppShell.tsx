@@ -39,70 +39,82 @@ export function AppShell({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-surface shadow-md">
-        <div className="flex items-center justify-between w-full px-gutter-mobile py-space-sm max-w-7xl mx-auto">
-          <div className="flex items-center gap-space-sm">
-            <Icon name="local_taxi" className="text-primary text-2xl" />
-            <h1 className="text-headline-sm font-bold text-primary tracking-tight">
-              Remi&apos;s
-            </h1>
-            {demo && (
-              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary border border-tertiary/30 text-label-sm font-bold">
-                Modo demo
-              </span>
-            )}
+      <header className="sticky top-0 z-40 w-full border-b border-outline-variant/60 bg-surface/85 backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-space-sm px-gutter-mobile py-space-sm">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-primary shadow-sm">
+              <Icon name="local_taxi" className="text-[20px]" />
+            </div>
+            <div className="min-w-0 leading-tight">
+              <div className="flex items-center gap-2">
+                <h1 className="truncate text-headline-sm font-bold tracking-tight text-on-surface">
+                  Remi&apos;s
+                </h1>
+                {demo && (
+                  <span className="hidden sm:inline-flex items-center rounded-md border border-tertiary/30 bg-tertiary/10 px-2 py-0.5 text-label-sm font-bold text-tertiary">
+                    Demo
+                  </span>
+                )}
+              </div>
+              <p className="truncate text-label-sm font-medium text-on-surface-variant">
+                Control de turnos &amp; flota
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-space-sm">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-high text-primary border border-primary/30 text-label-md font-semibold">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              {nombre ?? (rol === "duenio" ? "Dueño" : "Chofer")}
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="inline-flex max-w-[9rem] items-center gap-1.5 rounded-full border border-outline-variant/70 bg-surface-container px-2.5 py-1 text-label-sm font-semibold text-on-surface">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              <span className="truncate">
+                {nombre ?? (rol === "duenio" ? "Dueño" : "Chofer")}
+              </span>
             </span>
             {isSupabaseConfigured() && (
               <button
                 onClick={logout}
                 title="Cerrar sesión"
-                className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-outline-variant/70 bg-surface-container text-on-surface-variant transition-colors hover:text-on-surface active:scale-95"
               >
-                <Icon name="logout" />
+                <Icon name="logout" className="text-[17px]" />
               </button>
             )}
           </div>
         </div>
       </header>
 
-      <main className="w-full max-w-7xl mx-auto px-gutter-mobile py-space-md pb-28 flex-1">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-gutter-mobile py-space-md pb-32">
         {children}
       </main>
 
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter-mobile py-space-xs bg-surface-container-lowest shadow-2xl">
-        {nav.map((item) => {
-          const active = pathname === item.href;
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`flex flex-col items-center justify-center py-space-xs px-space-sm rounded-lg active:scale-95 transition-all duration-100 ${
-                active
-                  ? "bg-surface-container-high text-primary border border-primary"
-                  : "text-on-surface-variant hover:text-on-surface"
-              }`}
-            >
-              <Icon
-                name={item.icon}
-                fill={active}
-                className="text-2xl"
-              />
-              <span
-                className={`text-label-sm mt-0.5 ${
-                  active ? "font-bold" : ""
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 p-3 pb-5">
+        <nav className="pointer-events-auto mx-auto flex w-full max-w-2xl items-center justify-between gap-1 overflow-x-auto rounded-2xl border border-outline-variant/70 bg-surface-container-lowest/90 px-2 py-1.5 shadow-2xl backdrop-blur-2xl">
+          {nav.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-all duration-150 active:scale-95 ${
+                  active
+                    ? "border border-primary/30 bg-primary/15 text-primary"
+                    : "border border-transparent text-on-surface-variant hover:bg-surface-container hover:text-on-surface"
                 }`}
               >
-                {item.label}
-              </span>
-            </Link>
-          );
-        })}
-      </nav>
+                <Icon name={item.icon} fill={active} className="text-[20px]" />
+                <span
+                  className={`w-full truncate text-center text-[10px] leading-none ${
+                    active ? "font-bold" : "font-medium"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
     </>
   );
 }

@@ -109,7 +109,7 @@ export default async function ChoferesPage() {
                       {money(resumen.parte_chofer)}
                     </td>
                     <td className="py-2 text-right">{money(resumen.monto_33)}</td>
-                    <td className="py-2 text-right text-amber-500">
+                    <td className="py-2 text-right text-warning">
                       {money(resumen.diezmo)}
                     </td>
                     <td className="py-2 text-right font-bold">
@@ -219,7 +219,7 @@ export default async function ChoferesPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-on-surface-variant">Diezmo</span>
-                  <span className="font-semibold text-amber-500">
+                  <span className="font-semibold text-warning">
                     {money(r?.diezmo ?? 0)}
                   </span>
                 </div>
